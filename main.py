@@ -1,0 +1,1 @@
+text = "Today we start with Django"
