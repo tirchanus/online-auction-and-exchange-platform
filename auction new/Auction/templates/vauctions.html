@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>E Auction</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <!--[if ie]><meta content='IE=8' http-equiv='X-UA-Compatible'/><![endif]-->
+    <!-- bootstrap -->
+    <link href="/static/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/bootstrap/css/bootstrap-responsive.min.css" rel="stylesheet">
+
+    <link href="/static/themes/css/bootstrappage.css" rel="stylesheet" />
+
+    <!-- global styles -->
+    <link href="/static/themes/css/flexslider.css" rel="stylesheet" />
+    <link href="/static/themes/css/main.css" rel="stylesheet" />
+
+    <!-- scripts -->
+    <script src="/static/themes/js/jquery-1.7.2.min.js"></script>
+    <script src="/static/bootstrap/js/bootstrap.min.js"></script>
+    <script src="/static/themes/js/superfish.js"></script>
+    <script src="/static/themes/js/jquery.scrolltotop.js"></script>
+    <!--[if lt IE 9]>			
+			<script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
+			<script src="js/respond.min.js"></script>
+		<![endif]-->
+</head>
+
+<body>
+    <div id="top-bar" class="container">
+        <div class="row">
+            <div class="span4">
+
+            </div>
+            <div class="span8">
+                <div class="account pull-right">
+                    <ul class="user-menu">
+
+                        <li><a href="/index/">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="wrapper" class="container">
+        <section class="navbar main-menu">
+            <div class="navbar-inner main-menu">
+                <a href="/index/" class="logo pull-left"><img src="themes/images/logo.png" class="site_logo" alt=""></a>
+                <nav id="menu" class="pull-right">
+                    <ul>
+
+                        <li><a href="/adminhome/">Home</a></li>
+                        <li><a href="/viewusers/">Approve Users</a></li>
+                        <li class="active"><a href="/viewbank/">Approve Banks</a></li>
+                        <li><a href="/adminfeedback/">View feedback</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </section>
+        <section class="header_text sub">
+            <img class="pageBanner" src="/static/themes/images/pageBanner.png" alt="New products">
+            <h4><span>AUCTION VEHICLE</span></h4>
+        </section>
+        <section class="main-content">
+            <div class="row">
+                <div class="span12">
+                    <h4 class="title"><span class="text"><strong>AUCTION</strong> Vehicle</span></h4>
+                    <table border="1" style="width:100%">
+                        <tr>
+                            <th>Image</th>
+                            <th>Description</th>
+                            <th>Auction Date </th>
+                            <th>Starting Amount </th>
+                            <th>Top Bid Amount </th>
+                        </tr>
+
+                        {% for i in list1 %}
+                        <tr>
+                            <td><input type="hidden" id="id" value="{{i.bid}}" readonly>
+                                <a href="{{ MEDIA_URL }}{{i.img}}">
+                                    <img src='{{ MEDIA_URL }}{{i.img}}' width='150px' height='150px' /> <br /> </a>
+                                <b>
+                                    {{d}}
+                                </b>
+                            </td>
+                            <td> {{i.description}}</td>
+                            <td>{{i.date}}
+
+                            </td>
+                            <td>
+                                <input type="hidden" id="dt" value="{{i.startamount}}" readonly>
+
+
+                                Rs.{{i.startamount}}.00
+                            </td>
+
+                            <td>
+
+                                {% for j in list %}
+
+                                {% ifequal j.bidno i.bid %}
+                                {{j.amount}}<br />
+                             
+                                {% endifequal %}
+                                {% endfor %}
+
+
+
+                            </td>
+                         
+                        </tr>
+                        {% endfor %}
+
+                </div>
+                </table>
+                </center>
+                <br /><br />
+            </div>
+
+    </div>
+    </section>
+
+    <section id="copyright">
+        <span>Copyright 2013 bootstrappage template All right reserved.</span>
+    </section>
+    </div>
+    <script src="themes/js/common.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#checkout').click(function (e) {
+                document.location.href = "checkout.html";
+            })
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,180 @@
+ <!--
+  
+  <?php 
+                      //include'../connect.php';
+					  
+$q = "select * from addauction where state=1";
+$exe = $db->selectData($q);
+$c = $db->selectQuery($q);
+if ($c > 0) {
+    
+    while ($row = mysql_fetch_assoc($exe)) {
+        ?>
+                  
+           <div class="grid_1_of_4 images_1_of_4">       
+                  
+        <a>
+
+                <?php echo "<img src='uploads/".$row['img']."' width='250px' height='180px' ";?>     
+                      
+                      
+                      
+					</a>
+					
+					 
+                                                                
+                                                                
+                                                                
+                                                                
+                                                                 <?php
+            $s = $row['itemname'];
+            $d = strtoupper($s);
+            
+            
+           
+            $initial = $row['startamount'];
+            ?>
+                <h2><?php echo $d;?></h2>
+                <span style="color:royalblue;background: honeydew">BID END DATE :<?php echo $row['date']; ?><input type="hidden" id="da" value="<?php echo $row['date']; ?>" readonly></span>
+                  <?php 
+                  $d=$row['date'];
+                  $s=date('m-d-Y',  strtotime($d));
+                  
+                  $dat=date('m-d-Y');
+                 
+                  
+                  ?>
+                  
+<div class="price-details">
+				       <div class="price-number"> Starting:
+							<p><span class="rupees">
+                                                      <div id="demo"></div>  
+            
+          <input type="hidden" id="dt" value="<?php echo $initial; ?>" readonly>        
+                                                                
+                                                                
+                                                                Rs.<?php echo $initial; ?>.00</span></p>
+					    </div>
+    
+    
+    <br>
+    <br>
+    <br>
+    
+     Top Bid Amount
+            <?php
+            $bid = $row['bid'];
+            $q = "select max(bidamount) as bidamt from bidding where bidid='$bid'";
+            $ex = $db->selectData($q);
+            $rm = $db->selectQuery($q);
+
+            if ($rm > 0) {
+
+                $ro = mysql_fetch_assoc($ex);
+				$amt=$ro['bidamt'];
+				if($amt>$initial)
+				{
+                ?>
+                <input type="hidden" id="d" value="<?php echo $ro['bidamt']; ?>" name="top" readonly>
+                <?php echo $ro['bidamt']; ?>
+                <?php
+				}
+            } else {
+                ?>
+               <?php echo $initial; ?>
+
+
+                               
+
+            <?php }
+              
+ if($s>=$dat)
+{
+    
+       ?>
+                
+              <div id="hideshow">
+                <form action="bidAction1.php" method="post">
+                    <input type="number" id="d" name="bprice" >
+                    <input type="hidden" name="bid" value="<?php echo $bid; ?>">
+                    <!--<input type="hidden" name="id" value="//<?php //echo $id; ?>"-->
+
+                    <input type="submit" value="Make Bid">
+                    
+                </form>
+            </div>
+
+<?php
+ $status='Success';
+} 
+ else {
+    $status='Expired';
+    echo '<br>';
+    echo $status ;
+         
+    //$q="insert into bidding(bidid,bidpid,bidamount) values($bid,$id,$i)";
+            //mysqli_query($con,$q);
+    
+    
+    
+    
+ }
+  if($status=='Expired')
+    {
+    
+    $tx = "select * from bidding where bidamount=(select max(bidamount) from bidding where bidid=$bid)AND bidid=$bid";
+            $e = $db->selectData($tx);
+            $m = $db->selectQuery($tx);
+
+            if ($m > 0) {
+
+                $rx = mysql_fetch_assoc($e);
+                $to=$rx['bidpid'];
+                 $amt=$rx['bidamount']; 
+                
+                 
+                 $y = "select * from biditem where bidid=$bid";
+            $b = $db->selectData($y);
+            $h =$db->selectQuery($y);
+
+            if ($h > 0) {
+
+                $xy = mysql_fetch_assoc($b);
+            }
+ else {
+                
+                echo $s="insert into biditem(bidno,bidto,amount) values($bid,$to,$amt)";
+				$db->insertQuery($q);
+           // mysqli_query($con,$s);
+            
+ }
+        
+                
+
+            } 
+    
+    }
+            
+            ?>
+    
+    
+    
+     <div class="clear"></div>
+					</div>
+                                          </div>
+    <?php }
+     
+
+
+
+        echo " <br>";
+    }else {
+        echo "No Auctions Available Now";
+    }
+    
+ echo '</div>';
+ 
+ 
+ 
+ 
+?>   -->   

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+		<meta charset="utf-8">
+		<title>E Auction</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="description" content="">
+		<!--[if ie]><meta content='IE=8' http-equiv='X-UA-Compatible'/><![endif]-->
+		<!-- bootstrap -->
+		<link href="/static/bootstrap/css/bootstrap.min.css" rel="stylesheet">      
+		<link href="/static/bootstrap/css/bootstrap-responsive.min.css" rel="stylesheet">
+		
+		<link href="/static/themes/css/bootstrappage.css" rel="stylesheet"/>
+		
+		<!-- global styles -->
+		<link href="/static/themes/css/flexslider.css" rel="stylesheet"/>
+		<link href="/static/themes/css/main.css" rel="stylesheet"/>
+
+		<!-- scripts -->
+		<script src="/static/themes/js/jquery-1.7.2.min.js"></script>
+		<script src="/static/bootstrap/js/bootstrap.min.js"></script>				
+		<script src="/static/themes/js/superfish.js"></script>	
+		<script src="/static/themes/js/jquery.scrolltotop.js"></script>
+		<!--[if lt IE 9]>			
+			<script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
+			<script src="js/respond.min.js"></script>
+		<![endif]-->
+	</head>
+    <body>		
+		<div id="top-bar" class="container">
+			<div class="row">
+				<div class="span4">
+				
+				</div>
+				<div class="span8">
+					<div class="account pull-right">
+						<ul class="user-menu">				
+										
+							<li><a href="/index/">Logout</a></li>		
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="wrapper" class="container">
+			<section class="navbar main-menu">
+				<div class="navbar-inner main-menu">				
+					<a href="/index/" class="logo pull-left"><img src="/static/themes/images/logo.png" class="site_logo" alt=""></a>
+					<nav id="menu" class="pull-right">
+						<ul>
+						
+									<li ><a href="/adminhome/">Home</a></li>
+                                <li ><a href="/viewusers/">Approve Users</a></li>
+								<li class="has-dropdown">
+									<a href="">ADD</a>
+									<ul class="dropdown">
+										<li class="active" ><a href="/addcategory/">Add Category</a></li>
+										
+
+										<li ><a href="/addacuctionitem/">Add Auctions</a></li>
+
+										
+									</ul>
+								</li>
+                                <li class="has-dropdown">
+									<a href="">View Details</a>
+									<ul class="dropdown">
+										<li ><a href="/test/">View Product</a></li>
+<li ><a href="/viewauctions/">Approve Products</a></li>
+
+										
+									</ul>
+								</li>
+                                
+								
+<li ><a href="/auctiondetails/">Bidded Products</a></li>
+<li ><a href="/exchangereqadm/">Exchange Requests</a></li>
+<li ><a href="/adminfeedback/">View feedback</a></li>
+
+
+							
+						</ul>
+					</nav>
+				</div>
+			</section>	
+			<section class="header_text sub">
+			<img class="pageBanner" src="/static/themes/images/pageBanner.png" alt="New products" >
+				<h4><span>AUCTION SEIZED VEHICLE</span></h4>
+			</section>			
+			<section class="main-content">				
+				<div class="row">
+					<div class="span8">					
+						<h4 class="title"><span class="text"><strong>Entry</strong> Form</span></h4>
+			
+<form name = "form" action="/addaction/" method="post" enctype="multipart/form-data">{% csrf_token %} 
+<table align="center">
+<tr>
+<td>vEHCILE</td><td><input type="text" name="itemname" required/></td></tr>
+<tr><td>&nbsp;</td></tr>
+<tr>
+<td> Category</td><td>
+<select name="category">
+
+
+{% for i in list %}
+<option>{{i.category}}
+{% endfor %}
+</option></select>
+</td>
+</tr>
+<tr><td>&nbsp;</td></tr>
+<tr>
+<td>Image</td><td><input type="file" name="img" required></td>
+</tr><tr><td>&nbsp;</td></tr>
+<tr>
+<td>Description</td><td><textarea name="desc" required></textarea></td>
+</tr><tr><td>&nbsp;</td></tr>
+<tr>
+<td>Auction Start Amount</td><td><input type="number" name="amt" required/></td>
+</tr><tr><td>&nbsp;</td></tr>
+<tr>
+<td>Date Of Auction</td><td><input type="date" name="date" min="<?php echo date('Y-m-d');?>" required/></td>
+</tr><tr><td>&nbsp;</td></tr>
+<tr><td colspan="2" align="center"><input type="submit" value="Add to Auction" name="add" class="btn btn-inverse large"/></td></tr>
+</table>
+</form>
+					</div>
+					
+				</div>
+			</section>			
+		
+			<section id="copyright">
+				<span>Copyright 2013 bootstrappage template  All right reserved.</span>
+			</section>
+		</div>
+		<script src="/static/themes/js/common.js"></script>
+		<script>
+			$(document).ready(function() {
+				$('#checkout').click(function (e) {
+					document.location.href = "checkout.html";
+				})
+			});
+		</script>		
+    </body>
+	 
+</html>
+

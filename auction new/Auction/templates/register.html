@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>E Auction</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="description" content="">
+		<!--[if ie]><meta content='IE=8' http-equiv='X-UA-Compatible'/><![endif]-->
+		<!-- bootstrap -->
+		<link href="/static/bootstrap/css/bootstrap.min.css" rel="stylesheet">      
+		<link href="/static/bootstrap/css/bootstrap-responsive.min.css" rel="stylesheet">
+		
+		<link href="/static/themes/css/bootstrappage.css" rel="stylesheet"/>
+		
+		<!-- global styles -->
+		<link href="/static/themes/css/flexslider.css" rel="stylesheet"/>
+		<link href="/static/themes/css/main.css" rel="stylesheet"/>
+
+		<!-- scripts -->
+		<script src="/static/themes/js/jquery-1.7.2.min.js"></script>
+		<script src="/static/bootstrap/js/bootstrap.min.js"></script>				
+		<script src="/static/themes/js/superfish.js"></script>	
+		<script src="/static/themes/js/jquery.scrolltotop.js"></script>
+		<!--[if lt IE 9]>			
+			<script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
+			<script src="js/respond.min.js"></script>
+		<![endif]-->
+	</head>
+    <body>		
+		<div id="top-bar" class="container">
+			<div class="row">
+				<div class="span4">
+				
+				</div>
+				<div class="span8">
+					<div class="account pull-right">
+						<ul class="user-menu">				
+										
+							<li><a href="/regload/">Login | Register</a></li>		
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="wrapper" class="container">
+			<section class="navbar main-menu">
+				<div class="navbar-inner main-menu">				
+					<a href="/index/" class="logo pull-left"><img src="/static/themes/images/logo.png" class="site_logo" alt=""></a>
+					<nav id="menu" class="pull-right">
+						<ul>
+						
+							<li><a href="/index/">Home</a></li>
+						</ul>
+					</nav>
+				</div>
+			</section>		
+			<section class="header_text sub">
+			<img class="pageBanner" src="/static/themes/images/pageBanner.png" alt="New products" >
+				<h4><span>Login or Regsiter</span></h4>
+			</section>			
+			<section class="main-content">				
+				<div class="row">
+					<div class="span5">					
+						<h4 class="title"><span class="text"><strong>Login</strong> Form</span></h4>
+						<form action="/searchlogin/" >
+							
+							<fieldset>
+								<div class="control-group">
+									<label class="control-label">Username</label>
+									<div class="controls">
+										<input type="text" placeholder="Enter your username" id="t1" name="t1" class="input-xlarge">
+									</div>
+								</div>
+								<div class="control-group">
+									<label class="control-label">Password</label>
+									<div class="controls">
+										<input type="password" placeholder="Enter your password" id="t2" name="t2"class="input-xlarge">
+									</div>
+								</div>
+								<div class="control-group">
+									<input tabindex="3" class="btn btn-inverse large" type="submit" value="Sign into your account">
+									<hr>
+								</div>
+								<div class="control-group">
+									<a href="/fpass/">Forgot Password</a>
+								</div>
+							</fieldset>
+						</form>				
+					</div>
+					<div class="span7">					
+						<h4 class="title"><span class="text"><strong>Register</strong> Form</span></h4>
+				<form action="/regaction/" onsubmit="return check();"  >
+					
+					<div class="form-w3step1">
+						<input type="text" name="name" title="Full Name" placeholder="Your Name" required id="name"> 
+						<input type="text" class="email agileits-btm" name="address" title="Address" placeholder="Address" required> 
+					</div> 
+					
+					<div class="form-w3step1 w31s-formrow">  
+						
+						<input type="text" name="pin" pattern="[6][0-9]{5}" title="6 number pincode" placeholder="Pincode" required id="pin" maxlength="6" >
+						<input type="text" title="CITY" name="city" placeholder="City" required>
+					</div>
+					
+					<div class="form-w3step1 w3ls-formrow">
+						<input type="text" name="district" title="DISTRICT" placeholder="District" required>
+						<input type="email" class="email agileits-btm" placeholder="Email" title="VALID EMAIL" name="mail" required>
+					</div>
+                     
+                    <div class="form-w3step1 w3ls-formrow">
+						<input type="text" name="ph" pattern="[789][0-9]{9}" title="MOBILE NUMBER" placeholder="Mobile Number" required id="ph" maxlength="10" >
+			        </div>
+                    
+                    <div class="form-w3step1 w3ls-formrow">
+						<input type="password" title="NOT LESS THAN 6 CHARACTERS" name="psswd" pattern=".{6,}" placeholder="Password" required>
+						<input type="password" class="agileits-btm" name="re" placeholder="Confirm Password" required>
+					</div>
+    
+				
+                   
+					<input type="submit"  value="SUBMIT" name="Register" class="btn btn-inverse large">
+                    
+				</form>				
+					</div>				
+				</div>
+			</section>			
+		
+			<section id="copyright">
+				<span>Copyright 2013 bootstrappage template  All right reserved.</span>
+			</section>
+		</div>
+		<script src="/static/themes/js/common.js"></script>
+		<script>
+			$(document).ready(function() {
+				$('#checkout').click(function (e) {
+					document.location.href = "checkout.html";
+				})
+			});
+		</script>		
+    </body>
+	   <script type="text/javascript">
+var numbers=/^[0-9]+$/;
+var letters=/^[a-z A-Z]+$/;
+function check(){
+	if(!document.getElementById("name").value.match(letters)){
+		alert("Enter Alphabets only for name");
+		return false;
+	}
+	else if(!document.getElementById("t3").value.match(numbers)){
+		alert("Enter numbers for phone number");
+		return false;
+	}
+	else if(document.getElementById("ph").value.lengths<10){
+		alert("Enter 10 digits for phone number");
+		return false;
+	}
+	else if(!document.getElementById("ph").value.match(numbers)){
+		alert("Enter digits only");
+		return false;
+	}
+	else if(document.getElementById("pin").value.lengths<6){
+		alert("Enter 6 digits for pin code");
+		return false;
+	}
+	else{
+		return true;
+	}
+}
+</script>
+</html>

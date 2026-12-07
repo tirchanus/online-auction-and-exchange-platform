@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>E Auction</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="description" content="">
+		<!--[if ie]><meta content='IE=8' http-equiv='X-UA-Compatible'/><![endif]-->
+		<!-- bootstrap -->
+		<link href="/static/bootstrap/css/bootstrap.min.css" rel="stylesheet">      
+		<link href="/static/bootstrap/css/bootstrap-responsive.min.css" rel="stylesheet">
+		
+		<link href="/static/themes/css/bootstrappage.css" rel="stylesheet"/>
+		
+		<!-- global styles -->
+		<link href="/static/themes/css/flexslider.css" rel="stylesheet"/>
+		<link href="/static/themes/css/main.css" rel="stylesheet"/>
+
+		<!-- scripts -->
+		<script src="/static/themes/js/jquery-1.7.2.min.js"></script>
+		<script src="/static/bootstrap/js/bootstrap.min.js"></script>				
+		<script src="/static/themes/js/superfish.js"></script>	
+		<script src="/static/themes/js/jquery.scrolltotop.js"></script>
+		<!--[if lt IE 9]>			
+			<script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
+			<script src="js/respond.min.js"></script>
+		<![endif]-->
+	</head>
+    <body>		
+		<div id="top-bar" class="container">
+			<div class="row">
+				<div class="span4">
+				
+				</div>
+				<div class="span8">
+					<div class="account pull-right">
+						<ul class="user-menu">				
+										
+							<li><a href="/index/">Logout</a></li>		
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="wrapper" class="container">
+			<section class="navbar main-menu">
+				<div class="navbar-inner main-menu">				
+					<a href="/index/" class="logo pull-left"><img src="themes/images/logo.png" class="site_logo" alt=""></a>
+					<nav id="menu" class="pull-right">
+						<ul>
+						
+			
+							
+							<li class="active"><a href="/userhome/">Home</a>
+								<li ><a href="/profileupdate/">Profile Update</a></li>
+                                
+
+<li ><a href="/biddingdetails/">My Biddings</a></li>
+<li ><a href="/myitems/">AuctionItems</a></li>
+
+
+
+<li ><a href="/feedback/">Feedback</a></li>		
+						</ul>
+					</nav>
+				</div>
+			</section>	
+			<section class="header_text sub">
+			<img class="pageBanner" src="/static/themes/images/pageBanner.png" alt="New products" >
+				<h4><span>PROFILE</span></h4>
+			</section>			
+			<section class="main-content">				
+				<div class="row">
+					<div class="span12">					
+						<h4 class="title"><span class="text"><strong>PROFILE</strong> UPDATE</span></h4>
+
+
+<form action="/proupaction/">
+<table>
+
+	
+				{% for i in list %}
+
+	
+    <tr><td></td><td><input type="hidden" name="t" value="{{i.rid}}" readonly="readonly" /></td></tr>
+    <tr><td>&nbsp;</td></tr>
+    <tr><td>Name</td><td><input type="text" name="t1" value="{{i.name}}" readonly="readonly" /></td></tr>
+    <tr><td>&nbsp;</td></tr>
+    <tr><td>Address</td><td><input type="text" name="t2" value="{{i.address}}"  /></td></tr>
+        <tr><td>&nbsp;</td></tr>
+    <tr><td>city</td><td><input type="text" name="t3" value="{{i.city}}"  /></td></tr>
+        <tr><td>&nbsp;</td></tr>
+    <tr><td>District</td><td><input type="text" name="t4" value="{{i.district}}"  /></td></tr>
+        <tr><td>&nbsp;</td></tr>
+    <tr><td>Pincode</td><td><input type="text" name="t5" value="{{i.pincode}}"  /></td></tr>
+        <tr><td>&nbsp;</td></tr>
+    <tr><td>phone no</td><td><input type="text" name="t6" value="{{i.phno}}"/></td></tr>
+        <tr><td>&nbsp;</td></tr>
+    <tr><td>Email</td><td><input type="text" name="t7" value="{{i.email}}" readonly /></td></tr>
+        <tr><td>&nbsp;</td></tr>
+
+    <tr><td align="center" colspan="2"><input type="submit" value="UPDATE" /></td></tr>
+   
+{% endfor %}
+</table>
+</form>
+		<br/><br/>			</div>
+						
+				</div>
+			</section>			
+		
+			<section id="copyright">
+				<span>Copyright 2013 bootstrappage template  All right reserved.</span>
+			</section>
+		</div>
+		<script src="themes/js/common.js"></script>
+		<script>
+			$(document).ready(function() {
+				$('#checkout').click(function (e) {
+					document.location.href = "checkout.html";
+				})
+			});
+		</script>		
+    </body>
+	 
+</html>
+
